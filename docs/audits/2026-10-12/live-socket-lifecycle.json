@@ -1,0 +1,5 @@
+{
+  "before_close": ",bytes_in,bytes_out,\nPython.65269,600000,600000,",
+  "after_close": ",bytes_in,bytes_out,\nPython.65269,600000,600000,",
+  "after_more_on_surviving_connection": ",bytes_in,bytes_out,\nPython.65269,700000,700000,"
+}

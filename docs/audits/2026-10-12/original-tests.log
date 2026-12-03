@@ -1,0 +1,104 @@
+[0/1] Planning build
+Test Suite 'All tests' started at 2026-10-12 14:22:25.303.
+Test Suite 'NetPulsePackageTests.xctest' started at 2026-10-12 14:22:25.305.
+Test Suite 'ProcessTrafficTests' started at 2026-10-12 14:22:25.305.
+Test Case '-[NetPulseTests.ProcessTrafficTests testEmptySuccessReplacesBaselineAndResetCountsNewCounter]' started.
+Test Case '-[NetPulseTests.ProcessTrafficTests testEmptySuccessReplacesBaselineAndResetCountsNewCounter]' passed (0.003 seconds).
+Test Case '-[NetPulseTests.ProcessTrafficTests testFailedReadPreservesBaselineAndTimeAndNearSamplesDeduplicate]' started.
+Test Case '-[NetPulseTests.ProcessTrafficTests testFailedReadPreservesBaselineAndTimeAndNearSamplesDeduplicate]' passed (0.003 seconds).
+Test Case '-[NetPulseTests.ProcessTrafficTests testHelperExitDoesNotCancelOtherProcessTraffic]' started.
+Test Case '-[NetPulseTests.ProcessTrafficTests testHelperExitDoesNotCancelOtherProcessTraffic]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.ProcessTrafficTests testMidnightDoesNotChargeOldIntervalToNewDay]' started.
+Test Case '-[NetPulseTests.ProcessTrafficTests testMidnightDoesNotChargeOldIntervalToNewDay]' passed (0.004 seconds).
+Test Case '-[NetPulseTests.ProcessTrafficTests testNewProcessAndZeroBaseline]' started.
+Test Case '-[NetPulseTests.ProcessTrafficTests testNewProcessAndZeroBaseline]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.ProcessTrafficTests testParserRejectsPartialSnapshotsAndKeepsZeroCounters]' started.
+Test Case '-[NetPulseTests.ProcessTrafficTests testParserRejectsPartialSnapshotsAndKeepsZeroCounters]' passed (0.000 seconds).
+Test Suite 'ProcessTrafficTests' passed at 2026-10-12 14:22:25.316.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.011 (0.011) seconds
+Test Suite 'TrafficAggregatorTests' started at 2026-10-12 14:22:25.316.
+Test Case '-[NetPulseTests.TrafficAggregatorTests testBootSecondsJumpAfterWakeStillSameBootWhenCheckpointWrittenThisBoot]' started.
+/Users/huangwei/Desktop/PythonProjects/NetPulse/Tests/NetPulseTests/TrafficAggregatorTests.swift:91: error: -[NetPulseTests.TrafficAggregatorTests testBootSecondsJumpAfterWakeStillSameBootWhenCheckpointWrittenThisBoot] : XCTAssertEqual failed: ("0") is not equal to ("600") - 应使用检查点基线 1000−400，而不是整机自开机累计
+Test Case '-[NetPulseTests.TrafficAggregatorTests testBootSecondsJumpAfterWakeStillSameBootWhenCheckpointWrittenThisBoot]' failed (0.043 seconds).
+Test Case '-[NetPulseTests.TrafficAggregatorTests testCounterResetAndNewInterfaceCountVisibleBytes]' started.
+Test Case '-[NetPulseTests.TrafficAggregatorTests testCounterResetAndNewInterfaceCountVisibleBytes]' passed (0.001 seconds).
+Test Case '-[NetPulseTests.TrafficAggregatorTests testFailedSamplesKeepSuccessfulTimeAndCheckpoint]' started.
+Test Case '-[NetPulseTests.TrafficAggregatorTests testFailedSamplesKeepSuccessfulTimeAndCheckpoint]' passed (0.001 seconds).
+Test Case '-[NetPulseTests.TrafficAggregatorTests testInitialFailurePreservesOfflineCheckpoint]' started.
+Test Case '-[NetPulseTests.TrafficAggregatorTests testInitialFailurePreservesOfflineCheckpoint]' passed (0.001 seconds).
+Test Case '-[NetPulseTests.TrafficAggregatorTests testOneSecondBootDriftIsStillSameBootAndDoesNotRechaseSinceBoot]' started.
+Test Case '-[NetPulseTests.TrafficAggregatorTests testOneSecondBootDriftIsStillSameBootAndDoesNotRechaseSinceBoot]' passed (0.001 seconds).
+Test Case '-[NetPulseTests.TrafficAggregatorTests testPrimarySwitchDoesNotAssignWholeIntervalToNewRoute]' started.
+Test Case '-[NetPulseTests.TrafficAggregatorTests testPrimarySwitchDoesNotAssignWholeIntervalToNewRoute]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.TrafficAggregatorTests testRealRebootUsesAbsoluteCounterAndKeepsItUnassigned]' started.
+/Users/huangwei/Desktop/PythonProjects/NetPulse/Tests/NetPulseTests/TrafficAggregatorTests.swift:115: error: -[NetPulseTests.TrafficAggregatorTests testRealRebootUsesAbsoluteCounterAndKeepsItUnassigned] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(1000)") - 应落在未分配，而不是凭空归入某一天
+Test Case '-[NetPulseTests.TrafficAggregatorTests testRealRebootUsesAbsoluteCounterAndKeepsItUnassigned]' failed (0.002 seconds).
+Test Suite 'TrafficAggregatorTests' failed at 2026-10-12 14:22:25.367.
+	 Executed 7 tests, with 2 failures (0 unexpected) in 0.051 (0.051) seconds
+Test Suite 'TrafficStoreTests' started at 2026-10-12 14:22:25.367.
+Test Case '-[NetPulseTests.TrafficStoreTests testCrossDayPreservesMonthWithoutGuessingDay]' started.
+Test Case '-[NetPulseTests.TrafficStoreTests testCrossDayPreservesMonthWithoutGuessingDay]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.TrafficStoreTests testCrossMonthPreservesTotalWithoutGuessingMonth]' started.
+Test Case '-[NetPulseTests.TrafficStoreTests testCrossMonthPreservesTotalWithoutGuessingMonth]' passed (0.001 seconds).
+Test Case '-[NetPulseTests.TrafficStoreTests testLegacyCheckpointAndMissingRecordsPersistIntegrityRepair]' started.
+Test Case '-[NetPulseTests.TrafficStoreTests testLegacyCheckpointAndMissingRecordsPersistIntegrityRepair]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.TrafficStoreTests testMidnightStartBelongsToNewDayAndBackwardClockIsUnassigned]' started.
+Test Case '-[NetPulseTests.TrafficStoreTests testMidnightStartBelongsToNewDayAndBackwardClockIsUnassigned]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.TrafficStoreTests testResetSubtractsOnlyTodayAndPreservesUnassigned]' started.
+Test Case '-[NetPulseTests.TrafficStoreTests testResetSubtractsOnlyTodayAndPreservesUnassigned]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.TrafficStoreTests testSameDayBatchPersistsTrafficAndCheckpointTogether]' started.
+Test Case '-[NetPulseTests.TrafficStoreTests testSameDayBatchPersistsTrafficAndCheckpointTogether]' passed (0.002 seconds).
+Test Suite 'TrafficStoreTests' passed at 2026-10-12 14:22:25.378.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+Test Suite 'WiFiTrafficTests' started at 2026-10-12 14:22:25.378.
+Test Case '-[NetPulseTests.WiFiTrafficTests testClearMonthKeepsLifetime]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testClearMonthKeepsLifetime]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testCompactionUnorderedTimeRangeAndConservation]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testCompactionUnorderedTimeRangeAndConservation]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testConservationOfTotalAndWiFiAttribution]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testConservationOfTotalAndWiFiAttribution]' passed (0.001 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testCrossMonthAndClockSkewPending]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testCrossMonthAndClockSkewPending]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testFailedSaveRetriesWithoutLosingDirtyState]' started.
+2026-10-12 14:22:25.387 xctest[65545:522583] NetPulse: traffic save failed: 未能将文件“traffic.json”存储到文件夹“A6204B09-25C1-4A65-A0EA-193E7FCFDF12”中。
+Test Case '-[NetPulseTests.WiFiTrafficTests testFailedSaveRetriesWithoutLosingDirtyState]' passed (0.007 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testLedgerMergesSameSSIDAndRotates]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testLedgerMergesSameSSIDAndRotates]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testLegacyPendingJSONDecoding]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testLegacyPendingJSONDecoding]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testLegacyPendingJSONInTrafficStore]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testLegacyPendingJSONInTrafficStore]' passed (0.001 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testLegacyPendingWithoutMonthAdoptsInsteadOfFolding]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testLegacyPendingWithoutMonthAdoptsInsteadOfFolding]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testLongIntervalAndOfflineCannotBlindlyAttributeEvenIfSameSSID]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testLongIntervalAndOfflineCannotBlindlyAttributeEvenIfSameSSID]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testMidnightRotationPreservesPending]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testMidnightRotationPreservesPending]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testMixedReasonsAndLegacyUnknownMigration]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testMixedReasonsAndLegacyUnknownMigration]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testOldJSONCompatibilityAndOrderedWrites]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testOldJSONCompatibilityAndOrderedWrites]' passed (0.045 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testPendingRotatesAcrossMonthAndKeepsLifetime]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testPendingRotatesAcrossMonthAndKeepsLifetime]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testPendingRotatesWithMonthThroughStoreAndSurvivesReload]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testPendingRotatesWithMonthThroughStoreAndSurvivesReload]' passed (0.002 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testPerInterfaceGenerationIsolation]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testPerInterfaceGenerationIsolation]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testPhysicalWiFiOnlyAndIndependentReset]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testPhysicalWiFiOnlyAndIndependentReset]' passed (0.003 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testResetWiFiClearsMonthPendingButKeepsLifetime]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testResetWiFiClearsMonthPendingButKeepsLifetime]' passed (0.003 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testSsidUnavailableDoesNotMaskNetworkReason]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testSsidUnavailableDoesNotMaskNetworkReason]' passed (0.000 seconds).
+Test Case '-[NetPulseTests.WiFiTrafficTests testSwitchAndReturnCannotMisattribute]' started.
+Test Case '-[NetPulseTests.WiFiTrafficTests testSwitchAndReturnCannotMisattribute]' passed (0.000 seconds).
+Test Suite 'WiFiTrafficTests' passed at 2026-10-12 14:22:25.447.
+	 Executed 20 tests, with 0 failures (0 unexpected) in 0.069 (0.069) seconds
+Test Suite 'NetPulsePackageTests.xctest' failed at 2026-10-12 14:22:25.447.
+	 Executed 39 tests, with 2 failures (0 unexpected) in 0.140 (0.142) seconds
+Test Suite 'All tests' failed at 2026-10-12 14:22:25.447.
+	 Executed 39 tests, with 2 failures (0 unexpected) in 0.140 (0.144) seconds
+◇ Test run started.
+↳ Testing Library Version: 124
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests passed after 0.001 seconds.
