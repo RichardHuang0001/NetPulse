@@ -1,0 +1,21 @@
+--- Tests/NetPulseTests/TrafficAggregatorTests.swift
++++ Tests/NetPulseTests/TrafficAggregatorTests.swift
+@@ -53,7 +53,7 @@
+ 
+     func testOneSecondBootDriftIsStillSameBootAndDoesNotRechaseSinceBoot() throws {
+         try withTmpStore { store, _ in
+-            let now = Date()
++            let now = Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: 22, hour: 12))!
+             // 检查点写于本轮开机内，且 bootTimeSec 因 NTP 校时与当前值差 1 秒
+             store.updateCheckpoint(bootTime: 1_000, inMap: ["en0": 400], outMap: ["en0": 0],
+                                    timestamp: now.addingTimeInterval(-60))
+@@ -121,7 +121,8 @@
+         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+         defer { try? FileManager.default.removeItem(at: dir) }
+         let url = dir.appendingPathComponent("traffic.json")
+-        try body(TrafficStore(fileURL: url), url)
++        let auditDate = Calendar.current.date(from: DateComponents(year: 2026, month: 9, day: 22, hour: 12))!
++        try body(TrafficStore(fileURL: url, now: { auditDate }), url)
+     }
+ 
+     private func withRig(_ test: (Rig) throws -> Void) throws {
