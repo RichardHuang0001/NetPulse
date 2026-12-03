@@ -1,19 +1,15 @@
 """Run audit characterization tests in an isolated copy, leaving application code/data untouched."""
 from pathlib import Path
-import io
 import tarfile
 import shutil
 import subprocess
 import tempfile
 
 support = Path(__file__).resolve().parent
-root = support.parents[2]
 temporary = tempfile.TemporaryDirectory(prefix="netpulse-audit-")
 workspace = Path(temporary.name)
-# Reproduce the audited version even after the application has been fixed.
-baseline = "6df27843215dea34994decc909f21efaf852cff0"
-archive = subprocess.check_output(["git", "-C", str(root), "archive", baseline, "Sources", "Tests", "Package.swift"])
-with tarfile.open(fileobj=io.BytesIO(archive)) as source:
+# Use the bundled source snapshot, independent of the repository's Git history.
+with tarfile.open(support / "audit-baseline.tar.gz", "r:gz") as source:
     source.extractall(workspace, filter="data")
 shutil.copy2(support / "BoundaryAuditTests.swift", workspace / "Tests/NetPulseTests/BoundaryAuditTests.swift")
 # Keep the store and aggregator on the same date for the existing historical fixtures.
