@@ -41,6 +41,8 @@ public final class PopoverViewController: NSViewController {
         case main, allApps, diagnostics
     }
 
+    static let fixedWidth: CGFloat = 360
+
     private var activeSubView: ActiveSubView = .main
     private var selectedPeriod: DashboardPeriod = .today
     private var latestState: AggregatedTrafficState?
@@ -69,6 +71,7 @@ public final class PopoverViewController: NSViewController {
     private var liveUpLabel: NSTextField!
     private var chartCaptionLabel: NSTextField!
     private var chartMetaLabel: NSTextField!
+    private var defaultChartMetaText: String = "本周期 0 B"
     private var barChartView: TrafficBarChartView!
     private var hoveredBar: TrafficChartBar?
 
@@ -105,12 +108,13 @@ public final class PopoverViewController: NSViewController {
 
     public override func loadView() {
         let maxHeight = min(595.0, (NSScreen.main?.visibleFrame.height ?? 800) - 40)
-        let size = NSSize(width: 360, height: maxHeight)
+        let size = NSSize(width: Self.fixedWidth, height: maxHeight)
 
         let effect = NSVisualEffectView(frame: NSRect(origin: .zero, size: size))
         effect.material = .popover
         effect.blendingMode = .behindWindow
         effect.state = .active
+        effect.widthAnchor.constraint(equalToConstant: Self.fixedWidth).isActive = true
 
         let tint = BackdropTintView(frame: effect.bounds)
         tint.autoresizingMask = [.width, .height]
@@ -227,11 +231,13 @@ public final class PopoverViewController: NSViewController {
         titleLabel.textColor = NPTheme.ink
 
         activeNetPill = PillTagView(text: "在线", tint: NPTheme.inkSubtle)
+        activeNetPill.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
         let left = NSStackView(views: [liveDot, titleLabel, activeNetPill])
         left.orientation = .horizontal
         left.alignment = .centerY
         left.spacing = 6
+        left.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
         periodControl = PeriodSegmentedControl()
         periodControl.onChanged = { [weak self] period in
@@ -343,6 +349,10 @@ public final class PopoverViewController: NSViewController {
         chartCaptionLabel.font = NSFont.systemFont(ofSize: 10.5, weight: .medium)
         chartCaptionLabel.textColor = NPTheme.inkSubtle
         chartCaptionLabel.lineBreakMode = .byTruncatingTail
+        chartCaptionLabel.usesSingleLineMode = true
+        chartCaptionLabel.cell?.truncatesLastVisibleLine = true
+        chartCaptionLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        chartCaptionLabel.setContentHuggingPriority(.defaultLow, for: .horizontal)
 
         chartMetaLabel = NSTextField(labelWithString: "本周期 0 B")
         chartMetaLabel.font = NSFont.monospacedDigitSystemFont(ofSize: 10.5, weight: .medium)
@@ -356,6 +366,7 @@ public final class PopoverViewController: NSViewController {
         let chartHeader = NSStackView(views: [chartCaptionLabel, chartSpacer, chartMetaLabel])
         chartHeader.orientation = .horizontal
         chartHeader.alignment = .centerY
+        chartHeader.spacing = 8
         stack.addArrangedSubview(chartHeader)
         chartHeader.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
 
@@ -401,6 +412,8 @@ public final class PopoverViewController: NSViewController {
         wifiPermissionLabel.font = NSFont.systemFont(ofSize: 11, weight: .medium)
         wifiPermissionLabel.textColor = NPTheme.inkMuted
         wifiPermissionLabel.lineBreakMode = .byTruncatingTail
+        wifiPermissionLabel.usesSingleLineMode = true
+        wifiPermissionLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
         wifiPermissionActionBtn = NSButton(title: "去授权 ›", target: self, action: #selector(handleWiFiPermAction))
         wifiPermissionActionBtn.isBordered = false
@@ -500,6 +513,8 @@ public final class PopoverViewController: NSViewController {
         footerInfoLabel.font = NSFont.systemFont(ofSize: 10.5)
         footerInfoLabel.textColor = NPTheme.inkTertiary
         footerInfoLabel.lineBreakMode = .byTruncatingTail
+        footerInfoLabel.usesSingleLineMode = true
+        footerInfoLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
         let resetBtn = NSButton(title: "重置今日…", target: self, action: #selector(toggleResetSheet))
         resetBtn.isBordered = false
@@ -609,7 +624,7 @@ public final class PopoverViewController: NSViewController {
         liveUpLabel.stringValue = "↑ " + Formatter.formatCompact(bytes: state.rateOutBytesPerSec) + "/s"
 
         if isToday {
-            chartMetaLabel.stringValue = "本周期 " + Formatter.formatCompact(bytes: state.monthInBytes + state.monthOutBytes)
+            defaultChartMetaText = "本周期 " + Formatter.formatCompact(bytes: state.monthInBytes + state.monthOutBytes)
             let currentHour = Calendar.current.component(.hour, from: state.timestamp)
             let bars: [TrafficChartBar] = (0...23).map { h in
                 let delta = state.hourlyToday[h] ?? TrafficDelta()
@@ -627,7 +642,7 @@ public final class PopoverViewController: NSViewController {
         } else {
             let days = state.monthDailyHistory
             let avg = days.isEmpty ? 0 : (state.monthInBytes + state.monthOutBytes) / UInt64(days.count)
-            chartMetaLabel.stringValue = "日均 " + Formatter.formatCompact(bytes: avg)
+            defaultChartMetaText = "日均 " + Formatter.formatCompact(bytes: avg)
             let totalCount = days.count
             let bars: [TrafficChartBar] = days.enumerated().map { idx, item in
                 let showAxis: Bool
@@ -670,15 +685,21 @@ public final class PopoverViewController: NSViewController {
     private func updateChartCaption() {
         if let bar = hoveredBar {
             if bar.totalBytes > 0 {
-                chartCaptionLabel.stringValue = "\(bar.label): ↓\(Formatter.formatCompact(bytes: bar.bytesIn)) · ↑\(Formatter.formatCompact(bytes: bar.bytesOut)) (共 \(Formatter.formatCompact(bytes: bar.totalBytes)))"
+                chartCaptionLabel.stringValue = "\(bar.label)  ↓\(Formatter.formatCompact(bytes: bar.bytesIn)) · ↑\(Formatter.formatCompact(bytes: bar.bytesOut))"
                 chartCaptionLabel.textColor = NPTheme.ink
+                chartMetaLabel.stringValue = "共 \(Formatter.formatCompact(bytes: bar.totalBytes))"
+                chartMetaLabel.textColor = NPTheme.inkMuted
             } else {
-                chartCaptionLabel.stringValue = "\(bar.label): 暂无流量"
+                chartCaptionLabel.stringValue = bar.label
                 chartCaptionLabel.textColor = NPTheme.inkSubtle
+                chartMetaLabel.stringValue = "暂无流量"
+                chartMetaLabel.textColor = NPTheme.inkSubtle
             }
         } else {
             chartCaptionLabel.stringValue = selectedPeriod == .today ? "今日分时段趋势（悬停查看）" : "本周期每日用量（悬停查看）"
             chartCaptionLabel.textColor = NPTheme.inkSubtle
+            chartMetaLabel.stringValue = defaultChartMetaText
+            chartMetaLabel.textColor = NPTheme.inkMuted
         }
     }
 
@@ -869,7 +890,7 @@ public final class PopoverViewController: NSViewController {
         view.layoutSubtreeIfNeeded()
         let maxHeight = (NSScreen.main?.visibleFrame.height ?? 900) - 40
         let measured = ceil(activeView.fittingSize.height + extraPadding)
-        let target = NSSize(width: 360, height: min(maxHeight, max(320, measured)))
+        let target = NSSize(width: Self.fixedWidth, height: min(maxHeight, max(320, measured)))
         if abs(preferredContentSize.height - target.height) > 0.5 || abs(preferredContentSize.width - target.width) > 0.5 {
             preferredContentSize = target
             onContentSizeChanged?(target)

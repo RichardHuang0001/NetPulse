@@ -18,6 +18,9 @@ final class PillTagView: NSView {
 
         label.stringValue = text
         label.font = NSFont.systemFont(ofSize: 9.5, weight: .medium)
+        label.lineBreakMode = .byTruncatingTail
+        label.usesSingleLineMode = true
+        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         label.translatesAutoresizingMaskIntoConstraints = false
         addSubview(label)
         NSLayoutConstraint.activate([
